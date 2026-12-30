@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PlaygroundRouteImport } from './routes/playground'
 import { Route as ProxyRouteImport } from './routes/proxy'
 import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SwitchboardRouteImport } from './routes/switchboard'
 import { Route as TrafficRouteImport } from './routes/traffic'
 import { Route as WorkspacesRouteImport } from './routes/workspaces'
 
@@ -36,6 +37,11 @@ const SettingsRoute = SettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SwitchboardRoute = SwitchboardRouteImport.update({
+  id: '/switchboard',
+  path: '/switchboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TrafficRoute = TrafficRouteImport.update({
   id: '/traffic',
   path: '/traffic',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/playground': typeof PlaygroundRoute
   '/proxy': typeof ProxyRoute
   '/settings': typeof SettingsRoute
+  '/switchboard': typeof SwitchboardRoute
   '/traffic': typeof TrafficRoute
   '/workspaces': typeof WorkspacesRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/playground': typeof PlaygroundRoute
   '/proxy': typeof ProxyRoute
   '/settings': typeof SettingsRoute
+  '/switchboard': typeof SwitchboardRoute
   '/traffic': typeof TrafficRoute
   '/workspaces': typeof WorkspacesRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/playground': typeof PlaygroundRoute
   '/proxy': typeof ProxyRoute
   '/settings': typeof SettingsRoute
+  '/switchboard': typeof SwitchboardRoute
   '/traffic': typeof TrafficRoute
   '/workspaces': typeof WorkspacesRoute
 }
@@ -79,16 +88,25 @@ export interface FileRouteTypes {
     | '/playground'
     | '/proxy'
     | '/settings'
+    | '/switchboard'
     | '/traffic'
     | '/workspaces'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/playground' | '/proxy' | '/settings' | '/traffic' | '/workspaces'
+  to:
+    | '/'
+    | '/playground'
+    | '/proxy'
+    | '/settings'
+    | '/switchboard'
+    | '/traffic'
+    | '/workspaces'
   id:
     | '__root__'
     | '/'
     | '/playground'
     | '/proxy'
     | '/settings'
+    | '/switchboard'
     | '/traffic'
     | '/workspaces'
   fileRoutesById: FileRoutesById
@@ -98,6 +116,7 @@ export interface RootRouteChildren {
   PlaygroundRoute: typeof PlaygroundRoute
   ProxyRoute: typeof ProxyRoute
   SettingsRoute: typeof SettingsRoute
+  SwitchboardRoute: typeof SwitchboardRoute
   TrafficRoute: typeof TrafficRoute
   WorkspacesRoute: typeof WorkspacesRoute
 }
@@ -132,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/switchboard': {
+      id: '/switchboard'
+      path: '/switchboard'
+      fullPath: '/switchboard'
+      preLoaderRoute: typeof SwitchboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/traffic': {
       id: '/traffic'
       path: '/traffic'
@@ -154,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaygroundRoute: PlaygroundRoute,
   ProxyRoute: ProxyRoute,
   SettingsRoute: SettingsRoute,
+  SwitchboardRoute: SwitchboardRoute,
   TrafficRoute: TrafficRoute,
   WorkspacesRoute: WorkspacesRoute,
 }

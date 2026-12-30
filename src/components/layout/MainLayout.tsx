@@ -13,6 +13,7 @@ import {
   Activity,
   FlaskConical,
   Boxes,
+  Gauge,
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
@@ -68,6 +69,11 @@ export const MainLayout: React.FC = () => {
       to: '/workspaces',
       icon: Boxes,
       label: t('nav.workspaces', 'Workspaces'),
+    },
+    {
+      to: '/switchboard',
+      icon: Gauge,
+      label: t('nav.switchboard', 'Switchboard'),
     },
     {
       to: '/proxy',
